@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de Alertas em Tempo Real</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>SISTEMA DE ALERTA EM REDE LOCAL</h1>
+      <p id="connection-status" class="connection-status">Conectando...</p>
+    </header>
+
+    <main>
+      <!-- Seção de envio de mensagens -->
+      <section id="send-section" class="form-section">
+        <form id="message-form" class="alert-form">
+          <div class="form-row1">
+   
+            <div class="form-group flex-1">
+              <label for="message-input">Diga uma mensagem:</label>
+              <input 
+                type="text"
+                id="message-input" 
+                placeholder="Máximo 200 caracteres" 
+                maxlength="200"
+                required>
+              <small id="char-count" class="char-counter">0/200 caracteres</small>
+            </div>
+       
+            <div class="form-group flex-1">
+              <label for="recipients-select">Direcionar para:</label>
+              <select 
+                id="recipients-select" 
+                multiple
+                title="Segure Ctrl (ou Cmd) para selecionar múltiplos">
+                <option value="professores">Professores</option>
+              </select>
+              <small class="select-hint">Selecione ao menos uma opção ou deixe em branco para "Todos"</small>
+            </div>
+          </div>
+
+
+          <div class="form-row">
+            <div class="form-group radio-group">
+              <label>Tipo de informação:</label>
+              <div class="radio-options">
+                <label class="radio-label">
+                  <input type="radio" name="alert-type" value="normal" checked>
+                  <span>Informação</span>
+                </label>
+                <label class="radio-label">
+                  <input type="radio" name="alert-type" value="emergency">
+                  <span>Emergencial</span>
+                </label>
+              </div>
+            </div>
+            
+            <div class="form-actions">
+              <button type="submit" id="send-button" class="btn btn-publish">
+                Publicar
+              </button>
+              <span id="send-feedback" class="send-feedback"></span>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- Seção de exibição de alertas -->
+      <section id="alerts-section" class="alerts-section">
+        <h3>Mensagens Publicadas</h3>
+        <div id="alerts-container" class="alerts-container">
+          <p id="empty-state" class="empty-state"> : ( Nenhuma mensagem publicada...</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-content">
+        <div class="footer-column">
+          <h4>Sobre o Suap</h4>
+          <ul>
+            <li><a href="#">Sistema Unificado de Administração Pública</a></li>
+            <li><a href="#">Código Fonte</a></li>
+            <li><a href="#">Portal do IFB</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Links Úteis</h4>
+          <ul>
+            <li><a href="#">Whats neves</a></li>
+            <li><a href="#">Documentação</a></li>
+            <li><a href="#">Gemas</a></li>
+            <li><a href="#">Acessibilidade</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Informações Técnicas</h4>
+          <p>Design System</p>
+          <p>5 Templates</p>
+          <p>SOAP Module (Unsorted)</p>
+          <p>Desenvolvido pela Gestão de Tecnologia do IFB</p>
+          <p><small>10/5/2026 14:50</small></p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="client.js"></script>
+</body>
+</html>
